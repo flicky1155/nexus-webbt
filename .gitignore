@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+
+# Runtime config/session – keep these local
+config/config.json
+config/session.json

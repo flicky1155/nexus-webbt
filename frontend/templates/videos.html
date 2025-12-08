@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nexus WebBT – Focus Videos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Nexus WebBT</div>
+    <nav class="nav">
+      <a href="/" class="nav-link">Session</a>
+      <a href="/settings" class="nav-link">Settings</a>
+      <a href="/videos" class="nav-link active">Videos</a>
+      <a href="/bridge" class="nav-link">Bridge</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="grid">
+      <div class="card">
+        <h2>Video URLs</h2>
+        <p>One URL per line. Nexus may randomly pick from these during certain phases.</p>
+        <textarea id="videoList" class="textarea"></textarea>
+        <div class="form-row checkbox-row">
+          <label><input type="checkbox" id="videoEnabled"> Enable focus videos</label>
+        </div>
+        <div class="button-row">
+          <button onclick="saveVideos()">Save</button>
+          <button onclick="testRandomVideo()">Test random video</button>
+        </div>
+        <p id="videoStatus" class="status-text"></p>
+      </div>
+    </section>
+
+    <div id="videoOverlay" class="overlay hidden">
+      <div class="overlay-inner">
+        <iframe id="videoFrame" src="" class="overlay-frame"></iframe>
+        <button class="overlay-button" onclick="closeTestOverlay()">Close test video</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/videos.js"></script>
+</body>
+</html>

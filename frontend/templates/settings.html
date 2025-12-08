@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nexus WebBT – Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Nexus WebBT</div>
+    <nav class="nav">
+      <a href="/" class="nav-link">Session</a>
+      <a href="/settings" class="nav-link active">Settings</a>
+      <a href="/videos" class="nav-link">Videos</a>
+      <a href="/bridge" class="nav-link">Bridge</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- ROW 1: ESP32 + Session rules/behaviour -->
+    <section class="grid">
+      <!-- ESP32 card -->
+      <div class="card">
+        <h2>ESP32 Lock Controller</h2>
+        <p>Set the URL of your ESP32 lock controller and unlock pulse time.</p>
+        <div class="form-row">
+          <label>ESP32 URL</label>
+          <input type="text" id="esp32Url" placeholder="http://192.168.1.50">
+        </div>
+        <div class="form-row">
+          <label>Unlock pulse (seconds)</label>
+          <input type="number" id="unlockPulse" min="1" max="120" value="30">
+        </div>
+        <button onclick="saveEsp32()">Save</button>
+        <div class="button-row">
+          <button onclick="testLock()">Test Lock</button>
+          <button onclick="testUnlock()">Test Unlock</button>
+          <button onclick="window.location='/esp32'">ESP32 Install Guide</button>
+        </div>
+        <p id="esp32Status" class="status-text"></p>
+      </div>
+
+      <!-- Session rules + head behaviour -->
+      <div class="card">
+        <h2>Session Rules & Behaviour</h2>
+        <p>
+          These settings control how strict Nexus is and how it reacts to your movements
+          when you're watching in the browser or headset.
+        </p>
+
+        <h3>Session Rules</h3>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkStrictMode">
+            Strict mode (no abort, no changing rules mid-session)
+          </label>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkHardcoreMode">
+            Hardcore mode (harsher timing changes)
+          </label>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkLockTo7">
+            Lockout until 07:00 (if the timer ends before 07:00, you remain locked)
+          </label>
+        </div>
+
+        <hr style="border-color:#1f2937;margin:0.7rem 0;">
+
+        <h3>Head Tracking & Focus</h3>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkHeadTrack">
+            Enable head tracking (for compatible browsers/headsets)
+          </label>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkVideoAutopause">
+            Dim focus video when you look away
+          </label>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkMistressControl">
+            Let Nexus dynamically tighten sensitivity over time
+          </label>
+        </div>
+
+        <h3>User Bounds (Nexus picks inside these)</h3>
+        <p class="hint">Lower values = stricter / more sensitive detection.</p>
+
+        <div class="form-row">
+          <label>Look down angle (deg):</label>
+          <div class="inline-inputs">
+            <span>min</span>
+            <input type="number" id="minDown" min="5" max="80" value="20">
+            <span>max</span>
+            <input type="number" id="maxDown" min="5" max="80" value="45">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Look away angle (deg):</label>
+          <div class="inline-inputs">
+            <span>min</span>
+            <input type="number" id="minAway" min="5" max="90" value="25">
+            <span>max</span>
+            <input type="number" id="maxAway" min="5" max="90" value="60">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Stillness timeout (sec):</label>
+          <div class="inline-inputs">
+            <span>min</span>
+            <input type="number" id="minStill" min="1" max="60" value="5">
+            <span>max</span>
+            <input type="number" id="maxStill" min="1" max="120" value="20">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>Debounce (ms) before counting a new violation:</label>
+          <div class="inline-inputs">
+            <span>min</span>
+            <input type="number" id="minDebounce" min="500" max="20000" value="3000">
+            <span>max</span>
+            <input type="number" id="maxDebounce" min="500" max="30000" value="7000">
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button onclick="saveHeadConfig()">Save behaviour settings</button>
+          <button onclick="saveModes()">Save strict / hardcore / lockout</button>
+        </div>
+        <p id="headCfgStatus" class="status-text"></p>
+      </div>
+    </section>
+
+    <!-- ROW 2: Voice + Focus popup SIDE BY SIDE -->
+    <section class="grid" style="margin-top:1rem;">
+      <!-- Voice Assistant card -->
+      <div class="card">
+        <h2>Voice Assistant</h2>
+        <p>
+          Let your browser read out key status messages. This uses the browser's
+          built-in speech system (no extra install required).
+        </p>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkVoiceEnabled">
+            Enable voice announcements
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Persona (tone)</label>
+          <select id="voicePersona">
+            <option value="neutral">Neutral</option>
+            <option value="firm">Firm</option>
+            <option value="playful">Playful</option>
+            <option value="strict">Strict</option>
+          </select>
+        </div>
+
+        <p class="hint">
+          The persona influences how messages are phrased in future,
+          but the actual audio voice depends on your device/browser settings.
+        </p>
+
+        <div class="button-row">
+          <button onclick="saveVoiceConfig()">Save voice settings</button>
+          <button onclick="testVoice()">Test voice line</button>
+        </div>
+        <p id="voiceStatus" class="status-text"></p>
+      </div>
+
+      <!-- Focus popup (browser / VR) card -->
+      <div class="card">
+        <h2>Focus Popup (Browser / VR)</h2>
+        <p>
+          Control whether Nexus opens a separate focus window (or VR browser window)
+          and when it starts during a session.
+        </p>
+
+        <div class="form-row checkbox-row">
+          <label>
+            <input type="checkbox" id="chkFocusPopup">
+            Enable focus popup window
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Delay before popup starts (minutes)</label>
+          <input type="number" id="focusDelay" min="0" max="240" value="10">
+        </div>
+
+        <div class="form-row">
+          <label>Mode</label>
+          <select id="focusMode">
+            <option value="browser">Browser only</option>
+            <option value="vr">Quest / VR only</option>
+            <option value="both">Both (browser + VR)</option>
+          </select>
+        </div>
+
+        <p class="hint">
+          0 = start as soon as the timed session begins. For Quest, 5–15 minutes can work well.
+        </p>
+
+        <div class="button-row">
+          <button onclick="saveFocusPopup()">Save focus popup settings</button>
+        </div>
+        <p id="focusStatus" class="status-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/settings.js"></script>
+</body>
+</html>
